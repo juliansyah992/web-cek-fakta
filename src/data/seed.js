@@ -1,0 +1,403 @@
+// ============================================================
+// Data awal (seed) CekFakta — DATA DEMONSTRASI.
+// Artikel edukasi ditulis sebagai materi literasi digital umum.
+// Referensi menunjuk ke halaman resmi lembaga tepercaya (URL asli),
+// bukan judul artikel karangan. Basis pengetahuan klaim dipakai
+// mesin simulasi dan selalu diberi label demonstrasi di UI.
+// ============================================================
+
+export const STATUS = {
+  TERVERIFIKASI: {
+    key: 'TERVERIFIKASI',
+    label: 'Terverifikasi',
+    description: 'Terdapat bukti tepercaya yang mendukung klaim.',
+    color: '#10B981',
+    classes: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30',
+    dot: 'bg-emerald-500',
+  },
+  TIDAK_AKURAT: {
+    key: 'TIDAK_AKURAT',
+    label: 'Tidak Akurat',
+    description: 'Terdapat bukti tepercaya yang membantah klaim.',
+    color: '#F43F5E',
+    classes: 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-500/30',
+    dot: 'bg-rose-500',
+  },
+  BELUM_TERVERIFIKASI: {
+    key: 'BELUM_TERVERIFIKASI',
+    label: 'Belum Terverifikasi',
+    description: 'Bukti belum cukup untuk memberikan kesimpulan.',
+    color: '#F59E0B',
+    classes: 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/30',
+    dot: 'bg-amber-500',
+  },
+};
+
+export const CLAIM_SOURCES = ['WhatsApp', 'Instagram', 'TikTok', 'Facebook', 'Website', 'Lainnya'];
+
+export const ARTICLE_CATEGORIES = [
+  'Tips Mengenali Hoaks',
+  'Cara Memeriksa Sumber',
+  'Keamanan Digital',
+  'Literasi Media',
+  'Privasi Internet',
+];
+
+export const EXAMPLE_CLAIMS = [
+  {
+    label: 'Contoh informasi hoaks',
+    tone: 'rose',
+    source: 'WhatsApp',
+    text: 'Minum air lemon setiap pagi dapat menyembuhkan kanker dalam 7 hari tanpa obat. Sebarkan sebelum dihapus!',
+  },
+  {
+    label: 'Contoh informasi valid',
+    tone: 'emerald',
+    source: 'Website',
+    text: 'Air mendidih pada suhu 100 derajat Celsius di permukaan laut.',
+  },
+  {
+    label: 'Contoh informasi belum jelas',
+    tone: 'amber',
+    source: 'TikTok',
+    text: 'Katanya tahun depan harga semua kebutuhan pokok akan turun drastis di seluruh Indonesia.',
+  },
+];
+
+// Akun demo (kata sandi di-hash saat seeding, tidak disimpan apa adanya).
+export const DEMO_USERS = [
+  {
+    id: 'user_demo',
+    name: 'Pengguna Demo',
+    email: 'user@cekfakta.demo',
+    password: 'User123!',
+    role: 'user',
+    createdAt: '2025-01-15T08:00:00.000Z',
+  },
+  {
+    id: 'user_admin',
+    name: 'Admin CekFakta',
+    email: 'admin@cekfakta.demo',
+    password: 'Admin123!',
+    role: 'admin',
+    createdAt: '2025-01-10T08:00:00.000Z',
+  },
+];
+
+// Referensi tepercaya: halaman resmi lembaga (URL asli, dapat dibuka).
+export const SEED_REFERENCES = [
+  { id: 'ref_turnbackhoax', name: 'TurnBackHoax.id (Mafindo)', title: 'Basis data periksa fakta Mafindo — cari klaim serupa yang sudah diperiksa', url: 'https://turnbackhoax.id/', publishedAt: null, summary: 'Arsip pemeriksaan fakta komunitas anti-hoaks Indonesia.', credibility: 92, category: 'Pemeriksa Fakta' },
+  { id: 'ref_cekfakta', name: 'CekFakta.com', title: 'Kolaborasi periksa fakta media-media Indonesia', url: 'https://cekfakta.com/', publishedAt: null, summary: 'Platform kolaboratif redaksi media untuk verifikasi klaim viral.', credibility: 90, category: 'Pemeriksa Fakta' },
+  { id: 'ref_komdigi', name: 'Kementerian Komunikasi dan Digital', title: 'Situs resmi Kemkomdigi — klarifikasi isu dan hoaks', url: 'https://www.komdigi.go.id/', publishedAt: null, summary: 'Kanal resmi pemerintah untuk klarifikasi informasi publik.', credibility: 90, category: 'Pemerintah' },
+  { id: 'ref_who', name: 'World Health Organization (WHO)', title: 'Situs resmi WHO — informasi kesehatan berbasis bukti', url: 'https://www.who.int/', publishedAt: null, summary: 'Otoritas kesehatan global; rujukan klaim medis dan vaksin.', credibility: 97, category: 'Kesehatan' },
+  { id: 'ref_kemenkes', name: 'Kementerian Kesehatan RI', title: 'Situs resmi Kemenkes — informasi dan klarifikasi kesehatan', url: 'https://kemkes.go.id/', publishedAt: null, summary: 'Rujukan resmi kebijakan dan edukasi kesehatan Indonesia.', credibility: 92, category: 'Kesehatan' },
+  { id: 'ref_bmkg', name: 'BMKG', title: 'Situs resmi BMKG — info gempa, cuaca, dan iklim', url: 'https://www.bmkg.go.id/', publishedAt: null, summary: 'Sumber resmi data gempa bumi dan peringatan dini di Indonesia.', credibility: 95, category: 'Sains & Bencana' },
+  { id: 'ref_bnpb', name: 'BNPB', title: 'Situs resmi BNPB — penanggulangan bencana', url: 'https://bnpb.go.id/', publishedAt: null, summary: 'Informasi resmi kebencanaan dan imbauan keselamatan.', credibility: 92, category: 'Sains & Bencana' },
+  { id: 'ref_britannica_boiling', name: 'Encyclopaedia Britannica', title: 'Boiling point — penjelasan titik didih zat cair', url: 'https://www.britannica.com/science/boiling-point', publishedAt: null, summary: 'Referensi ensiklopedis tentang titik didih dan tekanan udara.', credibility: 94, category: 'Sains' },
+  { id: 'ref_nasa', name: 'NASA', title: 'Situs resmi NASA — sains bumi dan antariksa', url: 'https://www.nasa.gov/', publishedAt: null, summary: 'Rujukan klaim astronomi, bumi, dan antariksa.', credibility: 97, category: 'Sains' },
+  { id: 'ref_ojk', name: 'Otoritas Jasa Keuangan (OJK)', title: 'Situs resmi OJK — waspada investasi dan penipuan keuangan', url: 'https://www.ojk.go.id/', publishedAt: null, summary: 'Rujukan legalitas lembaga keuangan dan modus penipuan.', credibility: 94, category: 'Keuangan' },
+];
+
+const article = (id, title, category, author, date, minutes, gradient, icon, description, body) => ({
+  id, title, category, author, publishedAt: date, readingMinutes: minutes,
+  gradient, icon, description, body, featured: false,
+});
+
+export const SEED_ARTICLES = [
+  {
+    ...article('art_1', '7 Tanda Pesan Berantai yang Patut Dicurigai', 'Tips Mengenali Hoaks', 'Tim Literasi CekFakta', '2025-11-02', 5, 'from-blue-600 to-cyan-500', 'MessageSquareWarning',
+      'Pesan “sebarkan sebelum dihapus” hampir selalu menekan emosi Anda. Kenali tujuh pola klasiknya sebelum menekan tombol forward.',
+      [
+        'Pesan berantai hoaks hampir selalu memakai pola yang sama: judul huruf kapital, seruan mendesak, ancaman bila tidak diteruskan, dan janji hadiah atau kesembuhan instan. Pola ini dirancang agar Anda bereaksi secara emosional sebelum sempat berpikir.',
+        'Tanda pertama adalah desakan waktu: “sebarkan sekarang juga”, “sebelum dihapus”, atau “hanya hari ini”. Informasi yang benar tidak takut menunggu Anda memeriksanya terlebih dahulu.',
+        'Tanda kedua adalah sumber yang kabur: “kata seorang dokter”, “info dari orang dalam”, tanpa nama, institusi, dan tautan yang bisa dibuka. Klaim tanpa sumber yang dapat ditelusuri belum layak dipercaya, apalagi diteruskan.',
+        'Tanda ketiga adalah permintaan data atau uang: kode OTP, nomor rekening, biaya administrasi hadiah. Lembaga resmi tidak pernah meminta kode OTP melalui pesan pribadi.',
+        'Sebelum meneruskan, lakukan tiga langkah: berhenti sejenak, cari klaim yang sama di mesin pencari atau situs periksa fakta, dan tanyakan pada diri sendiri siapa yang diuntungkan bila Anda percaya. Kebiasaan sederhana ini memutus rantai hoaks paling efektif.',
+      ]),
+    featured: true,
+  },
+  article('art_2', 'Cara Memeriksa Sumber: Dari Judul sampai Rekam Jejak Media', 'Cara Memeriksa Sumber', 'Tim Literasi CekFakta', '2025-10-26', 6, 'from-indigo-600 to-blue-500', 'SearchCheck',
+    'Judul yang heboh bukan bukti. Pelajari cara menilai kredibilitas sumber dalam lima menit.',
+    [
+      'Langkah pertama: baca isi, bukan hanya judul. Banyak hoaks memakai judul yang tidak sesuai dengan isi artikelnya, atau memotong kutipan dari konteks aslinya.',
+      'Periksa identitas media: apakah ada alamat redaksi, nama penanggung jawab, dan halaman “tentang kami” yang jelas? Media abal-abal biasanya meniru tampilan media besar dengan alamat situs yang mirip tetapi berbeda satu-dua huruf.',
+      'Cari pemberitaan yang sama di media lain yang independen. Peristiwa penting hampir selalu diliput banyak redaksi. Bila hanya satu situs tidak dikenal yang memberitakannya, tingkatkan kewaspadaan.',
+      'Perhatikan tanggal terbit. Foto dan berita lama sering diedarkan ulang seolah-olah kejadian baru, terutama saat bencana atau peristiwa besar.',
+      'Terakhir, bedakan fakta, opini, dan iklan. Artikel opini dan konten bersponsor harus diberi label jelas; bila tidak, itu sendiri adalah sinyal rendahnya standar editorial sumber tersebut.',
+    ]),
+  article('art_3', 'Reverse Image Search: Membongkar Foto Lama yang Diedarkan Ulang', 'Cara Memeriksa Sumber', 'Dewi Anggraini', '2025-10-18', 4, 'from-sky-600 to-teal-500', 'ScanSearch',
+    'Foto adalah “bukti” favorit penyebar hoaks. Satu pencarian gambar terbalik bisa membongkar asal-usulnya.',
+    [
+      'Foto dan video lama yang diedarkan ulang adalah modus hoaks paling umum, terutama untuk isu bencana, kerusuhan, dan tokoh publik.',
+      'Gunakan pencarian gambar terbalik (reverse image search) pada mesin pencari: unggah gambar atau tempel tautannya, lalu lihat kapan dan dalam konteks apa gambar itu pertama kali muncul.',
+      'Perhatikan detail visual: papan nama, bahasa pada spanduk, jenis kendaraan, pakaian, dan kondisi cuaca. Detail yang tidak cocok dengan klaim lokasi dan waktu adalah petunjuk kuat.',
+      'Untuk video, ambil tangkapan layar pada beberapa detik berbeda lalu cari masing-masing. Sering kali video asli berasal dari negara atau tahun yang sama sekali berbeda.',
+      'Bila hasil pencarian menunjukkan gambar sudah beredar bertahun-tahun sebelum peristiwa yang diklaim, jangan teruskan — dan beri tahu pengirimnya dengan sopan beserta tautan bukti.',
+    ]),
+  article('art_4', 'Judul Clickbait dan Cara Otak Kita Terkecoh', 'Literasi Media', 'Bima Prasetyo', '2025-10-10', 5, 'from-violet-600 to-fuchsia-500', 'Brain',
+    'Mengapa judul “Anda tidak akan percaya…” begitu efektif? Memahami psikologinya membuat kita lebih kebal.',
+    [
+      'Clickbait bekerja dengan membuka “celah rasa ingin tahu”: judul memberi sebagian informasi dan menyembunyikan sisanya, sehingga otak merasa harus mengklik untuk menutup celah itu.',
+      'Hoaks memanfaatkan bias konfirmasi: kita cenderung percaya dan meneruskan informasi yang sejalan dengan keyakinan atau ketakutan kita, tanpa memeriksa buktinya.',
+      'Emosi kuat — marah, takut, terkejut — menurunkan kemampuan berpikir kritis. Penyebar hoaks sengaja memicu emosi agar pesan diteruskan sebelum diverifikasi.',
+      'Antidotnya sederhana: beri jeda. Tarik napas, baca ulang dengan kepala dingin, lalu periksa. Penelitian literasi media menunjukkan jeda singkat saja sudah menurunkan drastis keinginan membagikan informasi palsu.',
+      'Biasakan bertanya: “Apa buktinya? Siapa sumbernya? Apakah media tepercaya lain memberitakannya?” Tiga pertanyaan ini adalah vaksin literasi yang paling murah.',
+    ]),
+  article('art_5', 'Kata Sandi Kuat dan Autentikasi Dua Faktor', 'Keamanan Digital', 'Tim Literasi CekFakta', '2025-09-28', 5, 'from-slate-700 to-blue-600', 'KeyRound',
+    'Sebagian besar peretasan akun dimulai dari kata sandi lemah yang dipakai berulang. Perbaiki dalam 15 menit.',
+    [
+      'Gunakan kata sandi yang panjang dan unik untuk setiap akun. Frasa sandi empat kata acak lebih kuat dan lebih mudah diingat daripada kombinasi simbol pendek.',
+      'Jangan memakai ulang kata sandi yang sama di banyak layanan. Satu kebocoran data di satu situs akan membuka semua akun Anda yang memakai kata sandi tersebut.',
+      'Aktifkan autentikasi dua faktor (2FA), idealnya memakai aplikasi autentikator. Dengan 2FA, kata sandi yang bocor saja tidak cukup untuk masuk ke akun Anda.',
+      'Gunakan pengelola kata sandi (password manager) agar Anda tidak perlu menghafal semuanya. Anda cukup mengingat satu kata sandi utama yang kuat.',
+      'Waspadai halaman login palsu: periksa alamat situs dengan teliti sebelum memasukkan kata sandi, terutama dari tautan yang dikirim lewat pesan.',
+    ]),
+  article('art_6', 'Mengenal Phishing: Tautan Palsu yang Mengincar Data Anda', 'Keamanan Digital', 'Rina Maheswari', '2025-09-20', 6, 'from-rose-600 to-orange-500', 'Fish',
+    'Pesan “paket Anda tertahan, klik di sini” bisa menguras rekening. Kenali ciri phishing dan cara melaporkannya.',
+    [
+      'Phishing adalah upaya menipu Anda agar menyerahkan data pribadi, kata sandi, atau kode OTP melalui situs dan pesan palsu yang menyerupai layanan resmi.',
+      'Ciri-cirinya: pengirim tidak dikenal, alamat tautan mirip tetapi tidak sama dengan situs resmi, bahasa mendesak, dan permintaan data sensitif.',
+      'Jangan klik tautan dari pesan yang tidak Anda harapkan. Buka aplikasi atau situs resmi secara manual, lalu periksa notifikasi di sana.',
+      'Bank dan lembaga resmi tidak pernah meminta PIN, kata sandi, atau kode OTP melalui telepon, SMS, maupun pesan instan — apa pun alasannya.',
+      'Bila terlanjur memasukkan data, segera ganti kata sandi, hubungi bank untuk memblokir, dan laporkan nomor atau situs penipu ke kanal pengaduan resmi.',
+    ]),
+  article('art_7', 'Jejak Digital: Apa yang Internet Ingat tentang Anda', 'Privasi Internet', 'Dewi Anggraini', '2025-09-12', 5, 'from-teal-600 to-emerald-500', 'Footprints',
+    'Setiap unggahan, komentar, dan foto meninggalkan jejak. Kelola jejak digital Anda sebelum ia mengelola Anda.',
+    [
+      'Jejak digital adalah semua data yang Anda tinggalkan di internet: unggahan, foto, komentar, lokasi, hingga riwayat pencarian.',
+      'Periksa pengaturan privasi media sosial secara berkala. Batasi siapa yang dapat melihat unggahan, daftar teman, dan informasi pribadi seperti tanggal lahir dan nomor telepon.',
+      'Hindari membagikan data sensitif: foto KTP, kartu keluarga, tiket dengan kode booking, dan lokasi rumah secara real-time.',
+      'Cari nama Anda sendiri di mesin pencari sesekali untuk melihat informasi apa saja yang terbuka untuk publik, lalu minta penghapusan bila ada yang membahayakan.',
+      'Ingat: tangkapan layar membuat “pesan yang hilang” tidak benar-benar hilang. Pikirkan sebelum mengunggah, karena internet jarang benar-benar lupa.',
+    ]),
+  article('art_8', 'Izin Aplikasi: Mengapa Senter Minta Akses Kontak?', 'Privasi Internet', 'Bima Prasetyo', '2025-09-05', 4, 'from-cyan-600 to-blue-500', 'ShieldCheck',
+    'Izin yang berlebihan adalah pintu masuk pengumpulan data. Audit izin aplikasi di ponsel Anda hari ini.',
+    [
+      'Setiap aplikasi meminta izin akses: kamera, mikrofon, lokasi, kontak, galeri. Izin yang tidak relevan dengan fungsi aplikasi patut dicurigai.',
+      'Aplikasi senter tidak membutuhkan kontak Anda. Aplikasi edit foto tidak selalu membutuhkan lokasi presisi sepanjang waktu.',
+      'Di pengaturan ponsel, tinjau izin per aplikasi. Cabut izin yang tidak perlu, dan pilih “hanya saat aplikasi digunakan” untuk lokasi dan mikrofon.',
+      'Unduh aplikasi hanya dari toko resmi, periksa nama pengembang, jumlah unduhan, dan ulasan terbaru sebelum memasang.',
+      'Perbarui sistem operasi dan aplikasi secara berkala; banyak pembaruan menutup celah keamanan yang dieksploitasi penyerang.',
+    ]),
+  article('art_9', 'Bedakan Fakta, Opini, Prediksi, dan Satire', 'Literasi Media', 'Tim Literasi CekFakta', '2025-08-29', 5, 'from-amber-500 to-orange-600', 'Scale',
+    'Tidak semua pernyataan bisa “dicek faktanya”. Memahami jenis pernyataan membuat penilaian kita lebih adil dan akurat.',
+    [
+      'Fakta adalah pernyataan yang dapat diuji kebenarannya dengan bukti: “Gempa berkekuatan 5,2 terjadi pukul 03.10.” Pernyataan seperti ini layak diverifikasi.',
+      'Opini adalah penilaian subjektif: “Kebijakan ini adalah yang terbaik.” Opini bisa diperdebatkan, tetapi tidak bisa dinyatakan benar atau salah seperti fakta.',
+      'Prediksi adalah perkiraan masa depan. Prediksi dinilai dari kualitas data dan metodenya, bukan dari kepastian hasilnya.',
+      'Satire adalah sindiran yang sengaja dilebih-lebihkan untuk humor atau kritik. Masalah muncul ketika potongan satire diedarkan tanpa konteks dan dianggap berita sungguhan.',
+      'Sebelum menilai sebuah klaim, tanyakan dulu jenisnya. Pemeriksaan fakta yang baik tidak menyamakan opini, prediksi, dan satire dengan fakta yang bisa diuji.',
+    ]),
+  article('art_10', 'Hoaks Kesehatan: Janji Sembuh Instan yang Berbahaya', 'Tips Mengenali Hoaks', 'Rina Maheswari', '2025-08-21', 6, 'from-emerald-600 to-teal-500', 'HeartPulse',
+    '“Sembuh total dalam 7 hari tanpa obat!” — mengapa klaim kesehatan adalah hoaks paling berbahaya, dan cara memeriksanya.',
+    [
+      'Klaim kesehatan palsu berbahaya karena dapat membuat orang menunda pengobatan yang terbukti, mengonsumsi bahan berbahaya, atau menolak vaksin.',
+      'Ciri khasnya: janji kesembuhan total dan cepat, testimoni tanpa data, klaim “dirahasiakan dokter”, dan ajakan membeli produk tertentu.',
+      'Periksa klaim kesehatan ke sumber resmi seperti Kementerian Kesehatan dan WHO, serta tanyakan langsung kepada tenaga kesehatan.',
+      'Satu testimoni bukan bukti ilmiah. Pengobatan yang terbukti melewati uji klinis bertahap dan dipublikasikan agar dapat ditelaah sejawat.',
+      'Bila ragu, jangan coba dan jangan teruskan. Untuk urusan kesehatan, keputusan berdasarkan hoaks bisa berakibat fatal.',
+    ]),
+  article('art_11', 'Literasi Media untuk Pelajar: Tugas Sekolah di Era AI', 'Literasi Media', 'Dewi Anggraini', '2025-08-14', 5, 'from-blue-500 to-violet-600', 'GraduationCap',
+    'AI bisa membantu belajar, tetapi juga bisa mengarang referensi. Cara memakai AI secara cerdas dan jujur.',
+    [
+      'Model AI generatif dapat menghasilkan teks yang terdengar meyakinkan tetapi keliru, termasuk mengarang judul buku dan jurnal yang tidak pernah ada.',
+      'Selalu verifikasi fakta penting dari keluaran AI ke sumber primer: buku teks, situs resmi, atau jurnal yang benar-benar dapat dibuka.',
+      'Gunakan AI untuk memahami konsep, membuat kerangka, dan berlatih soal — bukan untuk menyalin jawaban tanpa memahami.',
+      'Cantumkan sumber yang benar-benar Anda baca. Mengarang daftar pustaka adalah pelanggaran akademik yang mudah terdeteksi.',
+      'Kemampuan terpenting di era AI bukan menghafal, melainkan menilai: mana informasi yang dapat dipercaya dan mana yang tidak.',
+    ]),
+  article('art_12', 'Etika Berbagi Informasi di Grup Keluarga', 'Tips Mengenali Hoaks', 'Tim Literasi CekFakta', '2025-08-07', 4, 'from-pink-600 to-rose-500', 'Users',
+    'Mengoreksi hoaks dari orang tua atau kerabat butuh cara yang tepat. Sopan, berbasis bukti, dan tidak mempermalukan.',
+    [
+      'Grup keluarga adalah jalur penyebaran hoaks yang paling sulit diputus karena pengirimnya adalah orang yang kita percaya dan hormati.',
+      'Koreksi dengan empati: sampaikan secara pribadi bila memungkinkan, gunakan bahasa yang lembut, dan fokus pada informasinya, bukan orangnya.',
+      'Sertakan bukti: tautan klarifikasi resmi atau hasil periksa fakta, bukan sekadar “itu hoaks”. Bukti membuat koreksi terasa membantu, bukan menggurui.',
+      'Ajak memeriksa bersama: “Yuk kita cek sama-sama di situs periksa fakta.” Pendekatan kolaboratif lebih diterima daripada ceramah.',
+      'Tetapkan norma grup: hanya meneruskan informasi yang sumbernya jelas. Satu norma sederhana ini melindungi seluruh keluarga.',
+    ]),
+];
+
+// Basis pengetahuan klaim demonstrasi untuk mesin simulasi.
+// verdict hanya diberikan bila pola klaim cocok kuat dengan entri ini;
+// klaim lain selalu "Belum Terverifikasi" (lihat FactCheckingService).
+export const KNOWLEDGE_BASE = [
+  {
+    id: 'kb_air_mendidih',
+    topic: 'Sains dasar',
+    matchGroups: [['air'], ['mendidih', 'titik didih'], ['100', 'seratus']],
+    verdict: 'TERVERIFIKASI',
+    confidence: 94,
+    summary: 'Pada tekanan udara permukaan laut (1 atm), air murni mendidih pada suhu 100°C. Di dataran tinggi titik didih lebih rendah karena tekanan udara lebih kecil.',
+    reasoning: 'Klaim cocok dengan fakta sains dasar yang terdokumentasi luas dan konsisten antar-referensi.',
+    supporting: ['ref_britannica_boiling'],
+    refuting: [],
+    advice: 'Perhatikan konteks ketinggian: di pegunungan air mendidih di bawah 100°C.',
+  },
+  {
+    id: 'kb_bumi_datar',
+    topic: 'Sains & antariksa',
+    matchGroups: [['bumi'], ['datar']],
+    verdict: 'TIDAK_AKURAT',
+    confidence: 97,
+    summary: 'Bukti pengamatan, penerbangan, satelit, dan fisika menunjukkan Bumi berbentuk hampir bulat (oblate spheroid), bukan datar.',
+    reasoning: 'Klaim bertentangan dengan konsensus ilmiah dan bukti observasi yang sangat kuat.',
+    supporting: [],
+    refuting: ['ref_nasa'],
+    advice: 'Bandingkan dengan foto Bumi dari satelit dan penjelasan lembaga antariksa resmi.',
+  },
+  {
+    id: 'kb_bumi_bulat',
+    topic: 'Sains & antariksa',
+    matchGroups: [['bumi'], ['bulat', 'mengelilingi matahari']],
+    verdict: 'TERVERIFIKASI',
+    confidence: 96,
+    summary: 'Bumi berbentuk hampir bulat dan mengorbit Matahari; hal ini terkonfirmasi pengamatan astronomi dan misi antariksa.',
+    reasoning: 'Klaim sejalan dengan konsensus ilmiah dan bukti observasi langsung.',
+    supporting: ['ref_nasa'],
+    refuting: [],
+    advice: 'Untuk detail orbit dan musim, rujuk materi edukasi NASA atau planetarium.',
+  },
+  {
+    id: 'kb_lemon_kanker',
+    topic: 'Kesehatan',
+    matchGroups: [['lemon', 'jeruk nipis'], ['kanker'], ['sembuh', 'menyembuhkan', 'obat']],
+    verdict: 'TIDAK_AKURAT',
+    confidence: 93,
+    summary: 'Tidak ada bukti ilmiah bahwa air lemon menyembuhkan kanker. Pengobatan kanker yang terbukti adalah terapi medis seperti operasi, kemoterapi, dan radioterapi sesuai diagnosis dokter.',
+    reasoning: 'Klaim kesembuhan instan tanpa uji klinis bertentangan dengan panduan otoritas kesehatan.',
+    supporting: [],
+    refuting: ['ref_who', 'ref_kemenkes'],
+    advice: 'Konsultasikan pengobatan kanker ke dokter onkologi; jangan menunda terapi demi ramuan viral.',
+  },
+  {
+    id: 'kb_vaksin_chip',
+    topic: 'Kesehatan',
+    matchGroups: [['vaksin'], ['chip', 'magnet', 'melacak', '5g']],
+    verdict: 'TIDAK_AKURAT',
+    confidence: 95,
+    summary: 'Vaksin tidak mengandung chip pelacak atau magnet. Kandungan vaksin terdaftar dan diawasi regulator; jarum suntik vaksin terlalu kecil untuk chip pelacak.',
+    reasoning: 'Klaim telah berulang kali dibantah otoritas kesehatan dan tidak didukung bukti apa pun.',
+    supporting: [],
+    refuting: ['ref_who', 'ref_kemenkes', 'ref_turnbackhoax'],
+    advice: 'Cari klaim serupa di TurnBackHoax.id; klaim ini termasuk hoaks berulang.',
+  },
+  {
+    id: 'kb_5g_virus',
+    topic: 'Kesehatan & teknologi',
+    matchGroups: [['5g', 'sinyal', 'menara'], ['virus', 'covid', 'menyebarkan']],
+    verdict: 'TIDAK_AKURAT',
+    confidence: 94,
+    summary: 'Gelombang radio jaringan seluler tidak dapat menciptakan atau menyebarkan virus. Virus menyebar antar-manusia melalui droplet dan kontak.',
+    reasoning: 'Klaim bertentangan dengan fisika gelombang radio dan epidemiologi dasar.',
+    supporting: [],
+    refuting: ['ref_who'],
+    advice: 'Rujuk penjelasan WHO tentang mitos COVID-19 dan teknologi seluler.',
+  },
+  {
+    id: 'kb_cuci_tangan',
+    topic: 'Kesehatan',
+    matchGroups: [['cuci tangan', 'mencuci tangan'], ['penyakit', 'virus', 'kuman', 'infeksi', 'penyebaran']],
+    verdict: 'TERVERIFIKASI',
+    confidence: 92,
+    summary: 'Mencuci tangan dengan sabun secara benar terbukti menurunkan penyebaran banyak penyakit infeksi.',
+    reasoning: 'Didukung panduan WHO dan Kemenkes serta banyak studi kesehatan masyarakat.',
+    supporting: ['ref_who', 'ref_kemenkes'],
+    refuting: [],
+    advice: 'Cuci tangan 20 detik dengan sabun, terutama sebelum makan dan setelah dari tempat umum.',
+  },
+  {
+    id: 'kb_prediksi_gempa',
+    topic: 'Bencana',
+    matchGroups: [['gempa'], ['diprediksi', 'prediksi', 'pasti terjadi', 'akan terjadi pada']],
+    verdict: 'TIDAK_AKURAT',
+    confidence: 90,
+    summary: 'Sampai saat ini gempa bumi tidak dapat diprediksi secara tepat tanggal, jam, dan kekuatannya. BMKG menyampaikan informasi gempa yang sudah terjadi dan peringatan dini tsunami.',
+    reasoning: 'Klaim prediksi gempa presisi bertentangan dengan penjelasan resmi BMKG.',
+    supporting: [],
+    refuting: ['ref_bmkg', 'ref_bnpb'],
+    advice: 'Pantau info resmi BMKG dan siapkan mitigasi, bukan menunggu ramalan gempa viral.',
+  },
+  {
+    id: 'kb_undian_transfer',
+    topic: 'Penipuan',
+    matchGroups: [['undian', 'hadiah', 'menang'], ['transfer', 'biaya administrasi', 'kode otp', 'otp']],
+    verdict: 'TIDAK_AKURAT',
+    confidence: 88,
+    summary: 'Permintaan transfer biaya atau kode OTP untuk mencairkan hadiah adalah pola penipuan yang umum. Penyelenggara resmi tidak meminta kode OTP penerima.',
+    reasoning: 'Pola klaim cocok dengan modus penipuan yang diperingatkan OJK dan kepolisian.',
+    supporting: [],
+    refuting: ['ref_ojk', 'ref_komdigi'],
+    advice: 'Jangan transfer dan jangan beri kode OTP. Laporkan nomor penipu dan blokir.',
+  },
+  {
+    id: 'kb_hoaks_berantai',
+    topic: 'Literasi digital',
+    matchGroups: [['sebarkan'], ['sebelum dihapus', 'jangan berhenti di kamu', 'teruskan ke']],
+    verdict: 'BELUM_TERVERIFIKASI',
+    confidence: 40,
+    summary: 'Desakan untuk menyebarkan pesan adalah tanda bahaya klasik hoaks, tetapi desakan itu sendiri belum membuktikan isi klaim benar atau salah.',
+    reasoning: 'Mesin simulasi tidak memberi vonis hanya dari gaya bahasa; isi klaim tetap harus diperiksa ke sumber tepercaya.',
+    supporting: [],
+    refuting: ['ref_turnbackhoax'],
+    advice: 'Berhenti sejenak, cari isi klaim di situs periksa fakta, baru putuskan.',
+  },
+];
+
+export const QUIZ_QUESTIONS = [
+  {
+    id: 'q1',
+    question: 'Pesan WhatsApp berbunyi: “SEBARKAN SEBELUM DIHAPUS! Info penting dari orang dalam!” Langkah pertama yang paling tepat?',
+    options: ['Langsung teruskan ke semua grup', 'Berhenti, lalu periksa sumber dan isi klaimnya', 'Teruskan hanya ke keluarga', 'Balas dengan huruf kapital juga'],
+    answer: 1,
+    explanation: 'Desakan dan sumber kabur adalah tanda bahaya hoaks. Beri jeda dan verifikasi sebelum meneruskan.',
+  },
+  {
+    id: 'q2',
+    question: 'Foto bencana viral ternyata berasal dari peristiwa 5 tahun lalu. Cara tercepat membuktikannya?',
+    options: ['Melihat jumlah like', 'Pencarian gambar terbalik (reverse image search)', 'Bertanya di kolom komentar', 'Memperbesar foto'],
+    answer: 1,
+    explanation: 'Reverse image search menunjukkan kapan dan dalam konteks apa foto pertama kali beredar.',
+  },
+  {
+    id: 'q3',
+    question: 'Mana yang termasuk opini, bukan fakta yang bisa diuji?',
+    options: ['“Gempa 5,2 SR terjadi pukul 03.10”', '“Harga beras naik 3% bulan ini”', '“Kebijakan ini adalah yang terbaik untuk rakyat”', '“Air mendidih pada 100°C di permukaan laut”'],
+    answer: 2,
+    explanation: '“Terbaik” adalah penilaian subjektif. Opini bisa diperdebatkan, bukan diverifikasi seperti fakta.',
+  },
+  {
+    id: 'q4',
+    question: 'Seseorang mengaku dari bank dan meminta kode OTP Anda. Sikap yang benar?',
+    options: ['Berikan agar rekening tidak diblokir', 'Berikan sebagian saja', 'Tolak — bank tidak pernah meminta OTP', 'Minta dia menelepon lagi besok'],
+    answer: 2,
+    explanation: 'Kode OTP bersifat rahasia. Bank dan lembaga resmi tidak pernah memintanya.',
+  },
+  {
+    id: 'q5',
+    question: 'Judul berita sangat heboh, tetapi isi artikelnya berbeda. Ini contoh…',
+    options: ['Jurnalisme investigasi', 'Clickbait', 'Satire', 'Rilis resmi'],
+    answer: 1,
+    explanation: 'Clickbait memakai judul menyesatkan untuk memancing klik. Selalu baca isi, bukan hanya judul.',
+  },
+  {
+    id: 'q6',
+    question: 'Klaim kesehatan “sembuh total dalam 7 hari tanpa obat” sebaiknya…',
+    options: ['Dicoba dulu, siapa tahu berhasil', 'Diteruskan agar membantu orang lain', 'Diperiksa ke Kemenkes/WHO dan ditanyakan ke tenaga kesehatan', 'Dipercaya bila testimoninya banyak'],
+    answer: 2,
+    explanation: 'Testimoni bukan bukti ilmiah. Rujuk otoritas kesehatan dan tenaga medis.',
+  },
+  {
+    id: 'q7',
+    question: 'Kata sandi yang paling aman adalah…',
+    options: ['Tanggal lahir sendiri', 'Sama untuk semua akun agar mudah diingat', 'Frasa panjang unik + autentikasi dua faktor', 'Nama hewan peliharaan'],
+    answer: 2,
+    explanation: 'Kata sandi panjang dan unik, ditambah 2FA, adalah perlindungan akun yang kuat.',
+  },
+  {
+    id: 'q8',
+    question: 'Sebuah klaim hanya diberitakan satu situs tidak dikenal dan tidak ada di media tepercaya mana pun. Kesimpulan paling bijak?',
+    options: ['Pasti benar, media besar menyembunyikannya', 'Belum terverifikasi — bukti belum cukup', 'Pasti salah', 'Teruskan dengan catatan “katanya”'],
+    answer: 1,
+    explanation: 'Tanpa bukti dan sumber pembanding yang tepercaya, status yang tepat adalah belum terverifikasi.',
+  },
+];

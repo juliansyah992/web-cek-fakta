@@ -1,0 +1,99 @@
+rules_version = '2';
+
+// ============================================================
+// Contoh Firestore Security Rules untuk CekFakta (produksi).
+// Prinsip:
+// - Pengguna hanya dapat mengakses data miliknya sendiri.
+// - Artikel & referensi dapat dibaca publik, ditulis admin.
+// - Peran admin disimpan sebagai custom claim { admin: true }
+//   atau field role pada dokumen users/{uid} (lihat isAdmin()).
+// - Kata sandi TIDAK PERNAH disimpan di Firestore; autentikasi
+//   sepenuhnya dikelola Firebase Authentication.
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.admin == true ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // Profil pengguna: hanya pemilik & admin.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'user';
+      allow update: if isOwner(userId)
+        && request.resource.data.role == resource.data.role
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Riwayat pemeriksaan: hanya pemilik & admin.
+    match /checks/{checkId} {
+      allow read, delete: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if isOwner(resource.data.userId) || isAdmin();
+    }
+
+    // Artikel edukasi: publik membaca, admin menulis.
+    match /articles/{articleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Referensi tepercaya: publik membaca, admin menulis.
+    match /references/{referenceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Feedback: pengguna membuat & membaca miliknya, admin mengelola.
+    match /feedback/{feedbackId} {
+      allow read, delete: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update: if isAdmin();
+    }
+
+    // Bookmark: hanya pemilik.
+    match /bookmarks/{bookmarkId} {
+      allow read, delete: if isOwner(resource.data.userId);
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // Notifikasi: hanya penerima yang membaca/menandai dibaca.
+    match /notifications/{notificationId} {
+      allow read, update: if isOwner(resource.data.userId);
+      allow create, delete: if isAdmin();
+    }
+
+    // Skor kuis: hanya pemilik & admin (statistik).
+    match /quiz_scores/{scoreId} {
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Log aktivitas: hanya admin yang membaca; sistem/admin menulis.
+    match /activity_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if signedIn();
+      allow update, delete: if isAdmin();
+    }
+  }
+}
